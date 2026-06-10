@@ -1,0 +1,62 @@
+/* 建议替换原有的部分样式 */
+.container { 
+  background-color: #f8fafc; /* 更现代的浅灰蓝 */
+}
+
+.header { 
+  padding: 30rpx;
+  background: #ffffff;
+  border-bottom-left-radius: 30rpx;
+  border-bottom-right-radius: 30rpx;
+  box-shadow: 0 8rpx 20rpx rgba(0,0,0,0.05);
+}
+
+.title { 
+  font-size: 40rpx;
+  color: #1a202c;
+  letter-spacing: 2rpx;
+  font-family: "PingFang SC", "Microsoft YaHei";
+}
+
+/* 按钮美化 */
+.btn { 
+  font-weight: 500;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.1);
+  transition: all 0.3s;
+}
+
+/* AI 输出内容的精美排版 */
+.text-wrapper { 
+  padding: 40rpx;
+  background: #ffffff;
+  margin: 20rpx;
+  border-radius: 16rpx;
+  min-height: 80vh;
+}
+
+.text-display { 
+  font-size: 32rpx; /* 略微加大字号，更适合阅读 */
+  color: #2d3748;
+  line-height: 2; /* 增加行高防止视觉疲劳 */
+}
+/* 状态栏呼吸灯动画 */
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+}
+
+.loading-dot {
+  width: 12rpx;
+  height: 12rpx;
+  background-color: #e64340;
+  border-radius: 50%;
+  animation: breathe 1.5s infinite ease-in-out;
+}
+
+@keyframes breathe {
+  0% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+  100% { opacity: 0.3; transform: scale(0.8); }
+}

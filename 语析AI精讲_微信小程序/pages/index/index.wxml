@@ -1,0 +1,31 @@
+<view class="container">
+  <view class="header">
+    <view class="title">语析阅读精讲</view>
+    <button type="primary" bindtap="onStartCamera" class="btn">📸 拍摄上传题目</button>
+    <button type="warn" bindtap="onDeepSeekStream" disabled="{{!extractedText}}" class="btn">👨‍🏫 开启名师精讲</button>
+    <view class="status-bar">
+  <view class="loading-dot" wx:if="{{status.indexOf('中') !== -1}}"></view>
+  当前状态：<text style="color:#e64340">{{status}}</text>
+</view>
+    <view class="action-bar">
+  <button type="warn" bindtap="onDeepSeekStream" disabled="{{!extractedText}}" class="btn">👨‍🏫 重新解析</button>
+  <button type="default" bindtap="onContinueDeepSeek" wx:if="{{deepSeekResult.length > 100}}" class="btn" style="background: #fffbe6; color: #856404; border: 1rpx solid #ffe58f;">继续解析 ➔</button>
+</view>
+    <view class="action-bar" wx:if="{{deepSeekResult}}">
+      <button size="mini" bindtap="onCopyAll" class="mini-btn">📋 复制全篇</button>
+      <button size="mini" bindtap="onSaveFile" class="mini-btn">📄 导出讲义</button>
+    </view>
+  </view>
+
+  <scroll-view 
+    scroll-y="{{true}}" 
+    enhanced="{{true}}"
+    show-scrollbar="{{true}}"
+    scroll-with-animation 
+    scroll-top="{{scrollTop}}" 
+    class="content-area">
+    <view class="text-wrapper">
+      <text class="text-display" user-select="true">{{deepSeekResult || (extractedText ? '识别完成，请点击开启名师精讲...' : '等待操作...')}}</text>
+    </view>
+  </scroll-view>
+</view>
